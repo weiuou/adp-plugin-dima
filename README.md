@@ -37,7 +37,8 @@ package contains ready-to-run JavaScript and needs no build or npm dependencies.
 
 The Agent ID remains `dimagent`, preserving existing settings. The installed copy
 uses ADP's generated `.adp-runtime.json`; loading this checkout directly in dima
-is unsupported. Reload dima after changing event options.
+is unsupported. Reload dima after changing event options. This version requires
+the `sessionScope` plugin service and is tested with dima `0.1.0-alpha.32`.
 
 ## Development
 

@@ -78,7 +78,7 @@ test('Dim native observer filters disabled waiting and reply collection while re
   const plugin=createDimPlugin({...sdk});
   await plugin.apply({get:key=>key==='auxiliaryModel'?auxiliary:{async registerDefinition(_kind,_name,definition){observer=definition;}},effect:fn=>{closeSummaries=fn();}});
   const sessionID=`native-${Math.random()}`,key=`dimagent:${dimSessionId(sessionID,'main')}`;
-  const services={sessionIdentity:{async get(){return {sessionId:sessionID};}},sessionConfig:{async get(){return {model:{modelId:'fixture-model',providerId:'fixture-provider'}};}},sessionLifecycle:{closing:()=>closing,activated:()=>Promise.resolve(true)}};
+  const services={sessionScope:{async describe(){return {sessionId:sessionID,config:{model:{modelId:'fixture-model',providerId:'fixture-provider'}}};}},sessionLifecycle:{closing:()=>closing,activated:()=>Promise.resolve(true)}};
   await observer.apply({get:name=>services[name],effect:fn=>{closeSession=fn();},on(_channel,fn){callback=fn;}});
   const dispose=async()=>{resolveClosing();await closeSession();await closeSummaries();};f.cleanup(dispose);
   await until(()=>daemon.store.sessions.has(key));

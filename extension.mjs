@@ -111,7 +111,7 @@ class Summaries {
 }
 function observer(summaries) {
     return {
-        name: 'AgentDiscordPresenceSession', inject: ['sessionIdentity', 'sessionConfig', 'sessionLifecycle'],
+        name: 'AgentDiscordPresenceSession', inject: ['sessionScope', 'sessionLifecycle'],
         async apply(ctx) {
             if (process.env.ADP_SUMMARY_WORKER === '1')
                 return;
@@ -131,8 +131,7 @@ function observer(summaries) {
                 entries.clear();
             })();
             ctx.effect(() => close);
-            const { sessionId } = await ctx.get('sessionIdentity').get();
-            const config = await ctx.get('sessionConfig').get();
+            const { sessionId, config } = await ctx.get('sessionScope').describe();
             const lifecycle = ctx.get('sessionLifecycle');
             void lifecycle.closing().then(close).catch(close);
             function get(branch) {

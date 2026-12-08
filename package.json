@@ -1,6 +1,6 @@
 {
   "name": "adp-plugin-dima",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "Agent Discord Presence plugin for dima (Dim Rust alpha)",
   "license": "MIT",
